@@ -1,7 +1,9 @@
 
 import { useEffect, useState } from 'react'
 
-const API = '/api/students'
+const API = import.meta.env.VITE_API_URL
+  ? `${import.meta.env.VITE_API_URL}/api/students`
+  : '/api/students'
 
 async function request(url, method = 'GET', body) {
   const res = await fetch(url, {
